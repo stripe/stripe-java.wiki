@@ -1,3 +1,7 @@
+### Deleted models
+
+All `Deleted*` models have been removed. Instead, deletable resources now have a `deleted` attribute.
+
 ### Deprecated methods
 
 All methods that accepted a `String apiKey` as their last argument have been removed. If you want to send a request with a specific API key, use the signature with the `RequestOptions options` argument instead.
