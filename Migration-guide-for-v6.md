@@ -53,4 +53,4 @@ The library now adheres strictly to Google's Java style rules. Only the first le
 
 Resource attributes with numeric types have now been unified:
 - all integer types are now `Long` (previously, they were either `Integer` or `Long`)
-- all floating point types are now `Double` (previously, they were either `Float` or `Double`)
+- all floating point types are now `BigDecimal` (previously, they were either `Float` or `Double`)
