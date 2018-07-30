@@ -59,7 +59,12 @@ Some classes that were used to represent nested properties of main API resources
 | `PlanTier` | `Plan.Tier` |
 | `PlanTransformUsage` | `Plan.TransformUsage` |
 | `ShippingMethod` | `Order.ShippingMethod` |
-| `StatusTransitions` | `Order. StatusTransitions` |
+| `SourceCodeVerificationFlow` | `Source.CodeVerificationFlow` |
+| `SourceOwner` | `Source.Owner` |
+| `SourceReceiverFlow` | `Source.ReceiverFlow` |
+| `SourceRedirectFlow` | `Source.RedirectFlow` |
+| `StatusTransitions` | `Order.StatusTransitions` |
+| `Summary` | `Transfer.Summary` |
 | `VerificationFields` | `CountrySpec.VerificationFields` |
 | `VerificationFieldsDetails` | `CountrySpec.VerificationFields.Details` |
 
