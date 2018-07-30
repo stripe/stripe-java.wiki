@@ -42,11 +42,11 @@ The library now adheres strictly to Google's Java style rules. Only the first le
 
 | Old name | New name |
 | -------------- | ----------- |
-| APIConnectionException | ApiConnectionException |
-| APIResource | ApiResource |
-| getURL() | getUrl() |
-| getRedirectURL() | getRedirectUrl() |
-| getReturnURL() | getReturnUrl() |
+| `APIConnectionException` | `ApiConnectionException` |
+| `APIResource` | `ApiResource` |
+| `getURL()` | `getUrl()` |
+| `getRedirectURL()` | `getRedirectUrl()` |
+| `getReturnURL()` | `getReturnUrl()` |
 
 
 ### Numeric types
