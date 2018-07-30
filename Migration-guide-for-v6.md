@@ -2,6 +2,7 @@
 
 All `Deleted*` models have been removed. Instead, deletable resources now have a `deleted` attribute.
 
+
 ### Deprecated methods
 
 All methods that accepted a `String apiKey` as their last argument have been removed. If you want to send a request with a specific API key, use the signature with the `RequestOptions options` argument instead.
@@ -36,6 +37,33 @@ Some older deprecated methods have been removed:
 | `Recipient.createCard()` | `Recipient.getCards().create()` |
 
 
+### Nested object classes
+
+Some classes that were used to represent nested properties of main API resources have been moved directly onto the API resource class:
+
+| Old class | New name |
+| -------------- | ----------- |
+| `AccountDeclineChargeOn` | `Account.DeclineChargeOn` |
+| `AccountPayoutSchedule` | `Account.PayoutSchedule` |
+| `AccountTosAcceptance` | `Account.TosAcceptance` |
+| `AccountTransferSchedule` | `Account.TransferSchedule` |
+| `AlternateStatementDescriptors` | `Charge.AlternateStatementDescriptors` |
+| `ChargeLevel3` | `Charge.Level3` |
+| `ChargeLevel3LineItem` | `Charge.Level3.LineItem` |
+| `ChargeOutcome` | `Charge.Outcome` |
+| `ChargeOutcomeRule` | `Charge.Outcome.Rule` |
+| `Inventory` | `Sku.Inventory` |
+| `Money` | `Balance.Money` |
+| `NextRecurringCharge` | `Customer.NextRecurringCharge` |
+| `PaymentIntentTransferData` | `PaymentIntent.TransferData` |
+| `PlanTier` | `Plan.Tier` |
+| `PlanTransformUsage` | `Plan.TransformUsage` |
+| `ShippingMethod` | `Order.ShippingMethod` |
+| `StatusTransitions` | `Order. StatusTransitions` |
+| `VerificationFields` | `CountrySpec.VerificationFields` |
+| `VerificationFieldsDetails` | `CountrySpec.VerificationFields.Details` |
+
+
 ### Capitalization changes
 
 The library now adheres strictly to Google's Java style rules. Only the first letter of acronyms is capitalized.
@@ -47,6 +75,7 @@ The library now adheres strictly to Google's Java style rules. Only the first le
 | `getURL()` | `getUrl()` |
 | `getRedirectURL()` | `getRedirectUrl()` |
 | `getReturnURL()` | `getReturnUrl()` |
+| `SKU` | `Sku` |
 
 
 ### Numeric types
