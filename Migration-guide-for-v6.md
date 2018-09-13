@@ -88,3 +88,8 @@ The library now adheres strictly to Google's Java style rules. Only the first le
 Resource attributes with numeric types have now been unified:
 - all integer types are now `Long` (previously, they were either `Integer` or `Long`)
 - all floating point types are now `BigDecimal` (previously, they were either `Float` or `Double`)
+
+
+### New exception class
+
+A new exception class `IdempotencyException` was added, and may be raised by all Stripe methods. If you use [idempotent requests](https://stripe.com/docs/api/java#idempotent_requests), you should catch this new exception. (Previously, such errors were raised `InvalidRequestException`.)
