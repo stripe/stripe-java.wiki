@@ -1,4 +1,4 @@
-The following sections contain breaking changes in v8 in classes, fields, and methods. They do not contain those in v7 already marked with `@Deprecated`.
+The following sections contain breaking changes in classes, fields, and methods. They do not contain those in v7 already marked with `@Deprecated`.
 
 ## Classes Renamed
 
