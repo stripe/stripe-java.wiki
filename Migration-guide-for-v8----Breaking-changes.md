@@ -1,4 +1,3 @@
-# Breaking Changes between 7.29.0 and 8.0.0
 The following sections contain breaking changes in v8 in classes, fields, and methods. They do not contain those in v7 already marked with `@Deprecated`.
 
 ## Classes Renamed
