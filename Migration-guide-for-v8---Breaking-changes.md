@@ -1,4 +1,84 @@
-## Conflicted Fields
+# Breaking Changes between 7.29.0 and 8.0.0
+The following sections contain breaking changes in v8 in classes, fields, and methods. They do not contain those in v7 already marked with `@Deprecated`.
+
+## Classes Renamed
+
+|Current Class|New Class|
+|:---|:---|
+|`EvidenceSubObject`|`Dispute.Evidence`|
+|`Reversal`|`TransferReversal`|
+
+#### Version change [2014-08-04](https://stripe.com/docs/upgrades#2014-08-04)
+* Associated classes for `otherTransfers`, `summary`, and `transactions` in `Transfer` are removed. Use `BalanceTransaction#list` instead.
+
+|Class Name|
+|:---|
+|`Transfer.Summary`|
+|`TransferTransaction`|
+|`TransferTransactionCollection`|
+
+#### Version change on PaymentIntent [2019-02-11](https://stripe.com/docs/upgrades#2019-02-11)
+* `PaymentIntentSourceAction` and `PaymentIntentSourceActionValueAuthorizeWithUrl` are removed in favor of `PaymentIntent.NextAction` and `PaymentIntent.NextActionRedirectToUrl` respectively.
+
+|Class Name|
+|:---|
+|`PaymentIntentSourceAction`|
+|`PaymentIntentSourceActionValueAuthorizeWithUrl`|
+
+#### Version change on Account [2019-02-19](https://stripe.com/docs/upgrades#2019-02-19)
+* `Account.Verification` is removed in favor of `Account.Requirements, `and `Account#keys` is removed in favor of authenticating connected accounts with their own key via `Stripe-Account header`.
+
+|Class Name|
+|:---|
+|`Account.Keys`|
+|`Account.Verification`|
+* `LegalEntity` and inner classes are removed in favor of `Person` and `Account.Company`.
+
+|Class Name|
+|:---|
+|`LegalEntity`|
+|`LegalEntity.DateOfBirth`|
+|`LegalEntity.JapanAddress`|
+|`LegalEntity.Owner`|
+|`LegalEntity.Verification`|
+
+## Classes Removed
+
+* `CustomerSubscriptionCollection` static methods were deprecated and now the class is removed in favor of methods in `Subscription`. The collection class itself is now removed in favor `SubscriptionCollection` with no associated method.
+
+
+* `Subscription.TransferData` is removed in favor of the existing `Invoice.TransferData`
+
+
+* `RecipientCardCollection` is removed in favor of `CardCollection` with no associated method.
+
+
+* `Account.TransferSchedule` is removed in favor of `Account.PayoutSchedule`in [version change.](https://stripe.com/docs/upgrades#2017-04-06)
+
+
+* `Charge.Outcome.Rule` as nested class is removed in favor of `radar.Rule`.
+
+
+* `Customer.NextRecurringCharge` is removed in favor of calling `Invoice#upcoming` in [version change](https://stripe.com/docs/upgrades#2012-03-25)
+
+
+* `issuing.Card.Billing` was for a deprecated feature allowing issuing card creation without a card holder, and is now removed.
+
+
+* `ChargeRefundCollection` static methods were deprecated and now the class is removed infavor of methods in `Refund`. The collection class itself is now removed in favorof `RefundCollection` with no associated method.
+
+
+* `LoginLinkCollection` usage now is only to create a `LoginLink`, use `LoginLink#createOnAccount` instead.
+
+
+* `PaymentIntentLastPaymentError` is removed in favor of the existing `StripeError` attached to `StripeException`.
+
+
+* `CustomerCardCollection` is removed from `Customer` in [version change](https://stripe.com/docs/upgrades#2015-02-18). Use `Customer#sources` to get `PaymentSourceCollection` instead.
+
+
+
+## Fields Conflicted
 
 #### Expandable field is now a full model.
 
@@ -93,7 +173,7 @@
 |`LegalEntity.Verification`|`String document`|`Person.VerificationDocument document`|
 
 
-## Removed Fields
+## Fields Removed
 
 #### `ExternalAccount` is now an interface.
 * Fields previously in the abstract class are removed. Only `BankAccount` and `Card` now implements the interface.
@@ -265,3 +345,68 @@
 |Current Class|Removed Field|
 |:---|:---|
 |`Invoice`|`Long finalizedAt`|
+
+## Methods Changed
+
+#### Class no longer has associated API methods.
+* Use `Source` to operate on AliPayAccount instead
+
+|Current Class|Removed Method|
+|:---|:---|
+|`AlipayAccount`|`public AlipayAccount delete()`|
+|`AlipayAccount`|`public AlipayAccount delete(RequestOptions arg)`|
+|`AlipayAccount`|`public AlipayAccount update(Map<String, Object> arg)`|
+|`AlipayAccount`|`public AlipayAccount update(Map<String, Object> arg,RequestOptions arg)`|
+
+#### `ExternalAccount` is now an interface.
+* Concrete methods `ExternalAccount` are now abstract methods in the interface (implemented by its subtypes.)
+
+|Current Class|Current Method|New Method|
+|:---|:---|:---|
+|`ExternalAccount`|`public ExternalAccount delete()`|`public abstract ExternalAccount delete()`|
+|`ExternalAccount`|`public ExternalAccount delete(RequestOptions arg)`|`public abstract ExternalAccount delete(RequestOptions arg)`|
+|`ExternalAccount`|`public ExternalAccount update(Map<String, Object> arg)`|`public abstract ExternalAccount update(Map<String, Object> arg)`|
+|`ExternalAccount`|`public ExternalAccount update(Map<String, Object> arg, RequestOptions arg)`|`public abstract ExternalAccount update(Map<String, Object> arg, RequestOptions arg)`|
+
+#### Returns resource on `delete` method.
+
+|Current Class|Current Method|New Method|
+|:---|:---|:---|
+|`Customer`|`public void deleteDiscount()`|`public Discount deleteDiscount()`|
+|`Subscription`|`public void deleteDiscount()`|`public Discount deleteDiscount()`|
+
+## Methods Removed
+
+#### Method is removed in favor of a new usage.
+* Use `UsageRecord#createOnSubscriptionItem` with explicit subscription item id instead.
+
+|Current Class|Removed Method|
+|:---|:---|
+|`UsageRecord`|`public static UsageRecord create(Map<String, Object> arg, RequestOptions arg)`|
+
+* Use general `update` method with parameter map instead.
+
+|Current Class|Removed Method|
+|:---|:---|
+|`Charge`|`public Charge markFraudulent(RequestOptions arg)`|
+|`Charge`|`public Charge markSafe(RequestOptions arg)`|
+
+* Use `Source#detach` instead.
+
+|Current Class|Removed Method|
+|:---|:---|
+|`Source`|`public Source delete(RequestOptions arg)`|
+
+* Use `deleteDiscount(Map<String, Object>, RequestOptions)` instead.
+
+|Current Class|Removed Method|
+|:---|:---|
+|`Customer`|`public void deleteDiscount(RequestOptions arg)`|
+|`Subscription`|`public void deleteDiscount(RequestOptions arg)`|
+
+* Method `verify` is only applicable to `BankAccount` and not general `ExternalAccount`.
+
+|Current Class|Removed Method|
+|:---|:---|
+|`ExternalAccount`|`public ExternalAccount verify(Map<String, Object> arg)`|
+|`ExternalAccount`|`public ExternalAccount verify(Map<String, Object> arg, RequestOptions arg)`|
