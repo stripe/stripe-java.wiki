@@ -53,4 +53,4 @@ the [webhooks API](https://stripe.com/docs/api/webhook_endpoints/create) to crea
 is tied to API version 2019-03-14.
 
 For more detailed discussion of the upgrade process for `stripe-java` in particular, see
-[pinned version upgrade guide](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v8----verion-upgrade)
+[pinned version upgrade guide](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v8----version-upgrade)
