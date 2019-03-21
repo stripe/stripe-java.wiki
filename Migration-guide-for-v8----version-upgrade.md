@@ -262,7 +262,7 @@ However, if there's an API version mismatch, but the schema is still compatible,
 `deserializeUnsafe()` to get the Stripe object. It is unsafe because there is no guarantee 
 on data completeness. When an API upgrade specifies field transformations like rename, the 
 `EventDataObjectDeserializer` has no such knowledge. JSON with an old field, no longer 
-represented in the new Java model class, will simply loose that field during deserialization.
+represented in the new Java model class, will simply lose that field during deserialization.
 
 Lastly, if the deserialization fails due to schema incompatibility, you can still access the raw 
 JSON of the data object and access the relevant fields. Note that the unsafe deserialization 
