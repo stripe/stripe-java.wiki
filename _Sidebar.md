@@ -5,3 +5,4 @@
   * [v8](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v8)
     * [Breaking changes](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v8----breaking-changes)
     * [Version upgrade](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v8----version-upgrade)
+  * [v9](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v9)
