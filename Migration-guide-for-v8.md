@@ -1,5 +1,3 @@
-# Migration guide for version 8
-
 `stripe-java` version 8 brings some major changes compared to version 7. Many classes, methods,
 and fields have been renamed for consistency. Additionally, `stripe-java` version 8 is now
 "pinned" to the latest version of the Stripe API.
