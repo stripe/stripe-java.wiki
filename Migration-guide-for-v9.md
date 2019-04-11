@@ -116,7 +116,10 @@ New:
     if (dataObjectDeserializer.getObject().isPresent()) {      
       StripeObject stripeObject = dataObjectDeserializer.getObject().get();
       doSomething(stripeObject);
-    } 
+    } else {
+      // Handle absent data object with `deserializeUnsafe` or `deserializeUnsafeWith`.
+      // Please see the usage details in java doc on the class `EventDataObjectDeserializer`.
+    }
 ```
 
 ## Class rename
