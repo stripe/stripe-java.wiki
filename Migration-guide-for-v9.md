@@ -112,10 +112,9 @@ New:
 ```java
     Event event = getEventFromWebhookOrEndpoint();
     EventDataObjectDeserializer dataObjectDeserializer = event.getDataObjectDeserializer();
-    if (dataObjectDeserializer.getObject().isPresent()) {      
-      StripeObject stripeObject = dataObjectDeserializer.getObject().get();
-      doSomething(stripeObject);
-    } 
+    dataObjectDeserializer.getObject().ifPresent(stripeObject -> {
+      doSomething(stripeObject)
+    });
 ```
 
 ## Class rename
