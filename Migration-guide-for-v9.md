@@ -1,3 +1,5 @@
+*Note: starting from `stripe-java` version 8, API requests are made with a version header not according to your account API version, but that specified by this library. If you are upgrading from `stripe-java` version 7 or below, please see version 8 migration guide [here](  https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v8).*
+
 `stripe-java` version 9 drops supports for jdk 7. Majority of users on jdk 8 and above will not be affected. Additionally, this new major version introduces typed parameters and improves event deserialization. Both are breaking backward-compatibility, but only minor migration effort is expected.
 
 ## Typed parameters
