@@ -9,7 +9,7 @@ their motivations and resolutions.
 * [Breaking changes](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v8----breaking-changes)
 
 ## Interface to represent polymorphic resources 
-Previously, polymorphic resources are represented either as subclass of an abstract class (eg. `ExternalAccount`) or implementation of generic interface `HasId` (eg. `BalanceTransaction#source`). 
+Previously, polymorphic resources were represented either as subclass of an abstract class (eg. `ExternalAccount`) or implementation of generic interface `HasId` (eg. `BalanceTransaction#source`). 
 Now, three interfaces, `ExternalAccount`, `PaymentSource` and `BalanceTransactionSource`, are introduced. To get the underlying class, we rely on type-check and casting against a well-defined set of subtypes. Please see the exact set for each interface in your IDE, as more subtypes can be added in the future. For example, to get the underlying object for `ExternalAccount`, you can do the following;
 ```
 ExternalAccount externalAccount = createExternalAccount();
