@@ -80,7 +80,7 @@ The `StripeResponse` class was updated to be more consistent with the rest of th
     ```
     Both `headers` and `body` must not be `null`. If you're manually creating `StripeResponse`s, you can create an empty headers object with `HttpHeaders.of(Collections.emptyMap())` and pass an empty string `""` for `body`.
 
-- `headers()` now returns a `com.stripe.net.HttpHeaders` (previously was a `com.stripe.net.StripeHeaders`). The API of `com.stripe.net.HttpHeaders` is close to that of the `java.net.http.HttpHeaders` class introduced in Java 11 (which stripe-java can't use, because it will support Java 8 for the foreseeable future). If you're accessing custom headers, you should be able to replace most calls to:
+- `headers()` now returns a `com.stripe.net.HttpHeaders` (previously was a `com.stripe.net.StripeHeaders`). The API of `com.stripe.net.HttpHeaders` is close to that of the [`java.net.http.HttpHeaders`](https://docs.oracle.com/en/java/javase/11/docs/api/java.net.http/java/net/http/HttpHeaders.html) class introduced in Java 11 (which stripe-java can't use, because it will support Java 8 for the foreseeable future). If you're accessing custom headers, you should be able to replace most calls to:
     ```java
     stripeResponse.headers().get("My-Header")
     ```
@@ -104,6 +104,6 @@ java.security.Security.setProperty("networkaddress.cache.ttl", "0");
 
 ### Custom `URLStreamHandler`
 
-Previously, the library would allow for setting a custom `URLStreamHandler` implementation by setting the `com.stripe.net.customURLStreamHandler` property to the name of the custom class.
+Previously, the library would allow for setting a custom [`URLStreamHandler`](https://docs.oracle.com/javase/8/docs/api/java/net/URLStreamHandler.html) implementation by setting the `com.stripe.net.customURLStreamHandler` property to the name of the custom class.
 
-Support for this has been removed entirely. If you need to provide a custom `URLStreamHandler`, you should also write a custom `URLStreamHandlerFactory` and register the factory using `URL.setCustomStreamHandlerFactory` in your application's startup code.
+Support for this has been removed entirely. If you need to provide a custom `URLStreamHandler`, you should also write a custom [`URLStreamHandlerFactory`](https://docs.oracle.com/javase/8/docs/api/java/net/URLStreamHandlerFactory.html) and register the factory using [`URL.setURLStreamHandlerFactory`](https://docs.oracle.com/javase/8/docs/api/java/net/URL.html#setURLStreamHandlerFactory-java.net.URLStreamHandlerFactory-) in your application's startup code.
