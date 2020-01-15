@@ -102,7 +102,7 @@ While disabling the DNS cache can be helpful in some rare situations, we don't t
 java.security.Security.setProperty("networkaddress.cache.ttl", "0");
 ```
 
-### Custom `URLStreamHandler`
+#### Custom `URLStreamHandler`
 
 Previously, the library would allow for setting a custom [`URLStreamHandler`](https://docs.oracle.com/javase/8/docs/api/java/net/URLStreamHandler.html) implementation by setting the `com.stripe.net.customURLStreamHandler` property to the name of the custom class.
 
