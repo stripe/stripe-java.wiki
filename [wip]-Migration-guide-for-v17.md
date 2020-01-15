@@ -62,6 +62,30 @@ Charge charge = Charge.retrieve("ch_123");
 
 ### Removals
 
+Many deprecated methods were removed:
+
+Class | Removed method | Replacement
+---|---|---
+`Collection` | `getCount()` | None
+`Collection` | `getTotalCount()` | None
+`Event` | `getUserId()` | `getAccount()`
+`issuing.Card` | `getPhone()` | None
+`SetupIntentCreateParams.Builder` | `setUsage(String)` | `setUsage(Usage)`
+`issuing.CardCreateParams.Builder` | `setType(String)` | `setType(Type)`
+`issuing.CardholderCreateParams.Buider` | `setName(String)` | None
+`issuing.CardholderUpdateParams.Buider` | `setName(String)` | None
+`terminal.ConnectionTokenCreateParams.Buider` | `setOperatorAccount(String)` | None
+`terminal.LocationCreateParams.Buider` | `setOperatorAccount(String)` | None
+`terminal.LocationListParams.Buider` | `setOperatorAccount(String)` | None
+`terminal.LocationRetrieveParams.Buider` | `setOperatorAccount(String)` | None
+`terminal.LocationUpdateParams.Buider` | `setOperatorAccount(String)` | None
+`terminal.ReaderCreateParams.Buider` | `setOperatorAccount(String)` | None
+`terminal.ReaderListParams.Buider` | `setDeviceType(String)` | `setDeviceType(DeviceType)`
+`terminal.ReaderListParams.Buider` | `setOperatorAccount(String)` | None
+`terminal.ReaderListParams.Buider` | `setStatus(String)` | `setStatus(Status)`
+`terminal.ReaderRetrieveParams.Buider` | `setOperatorAccount(String)` | None
+`terminal.ReaderUpdateParams.Buider` | `setOperatorAccount(String)` | None
+
 The following classes were removed:
 - `com.stripe.net.ClientTelemetryPayload`
 - `com.stripe.net.RequestMetrics`
@@ -69,8 +93,6 @@ The following classes were removed:
 
 The following enum was removed:
 - `com.stripe.net.ApiResource.RequestType`
-
-Support for `count` and `totalCount` in `StripeCollection` and `StripeCollectionInterface` was removed. These attributes have been deprecated for a long time and not returned by the API in most cases.
 
 ### API changes
 
