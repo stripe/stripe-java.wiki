@@ -72,19 +72,19 @@ Class | Removed method | Replacement
 `issuing.Card` | `getPhone()` | None
 `SetupIntentCreateParams.Builder` | `setUsage(String)` | `setUsage(Usage)`
 `issuing.CardCreateParams.Builder` | `setType(String)` | `setType(Type)`
-`issuing.CardholderCreateParams.Buider` | `setName(String)` | None
-`issuing.CardholderUpdateParams.Buider` | `setName(String)` | None
-`terminal.ConnectionTokenCreateParams.Buider` | `setOperatorAccount(String)` | None
-`terminal.LocationCreateParams.Buider` | `setOperatorAccount(String)` | None
-`terminal.LocationListParams.Buider` | `setOperatorAccount(String)` | None
-`terminal.LocationRetrieveParams.Buider` | `setOperatorAccount(String)` | None
-`terminal.LocationUpdateParams.Buider` | `setOperatorAccount(String)` | None
-`terminal.ReaderCreateParams.Buider` | `setOperatorAccount(String)` | None
-`terminal.ReaderListParams.Buider` | `setDeviceType(String)` | `setDeviceType(DeviceType)`
-`terminal.ReaderListParams.Buider` | `setOperatorAccount(String)` | None
-`terminal.ReaderListParams.Buider` | `setStatus(String)` | `setStatus(Status)`
-`terminal.ReaderRetrieveParams.Buider` | `setOperatorAccount(String)` | None
-`terminal.ReaderUpdateParams.Buider` | `setOperatorAccount(String)` | None
+`issuing.CardholderCreateParams.Builder` | `setName(String)` | None
+`issuing.CardholderUpdateParams.Builder` | `setName(String)` | None
+`terminal.ConnectionTokenCreateParams.Builder` | `setOperatorAccount(String)` | None
+`terminal.LocationCreateParams.Builder` | `setOperatorAccount(String)` | None
+`terminal.LocationListParams.Builder` | `setOperatorAccount(String)` | None
+`terminal.LocationRetrieveParams.Builder` | `setOperatorAccount(String)` | None
+`terminal.LocationUpdateParams.Builder` | `setOperatorAccount(String)` | None
+`terminal.ReaderCreateParams.Builder` | `setOperatorAccount(String)` | None
+`terminal.ReaderListParams.Builder` | `setDeviceType(String)` | `setDeviceType(DeviceType)`
+`terminal.ReaderListParams.Builder` | `setOperatorAccount(String)` | None
+`terminal.ReaderListParams.Builder` | `setStatus(String)` | `setStatus(Status)`
+`terminal.ReaderRetrieveParams.Builder` | `setOperatorAccount(String)` | None
+`terminal.ReaderUpdateParams.Builder` | `setOperatorAccount(String)` | None
 
 The following classes were removed:
 - `com.stripe.net.ClientTelemetryPayload`
