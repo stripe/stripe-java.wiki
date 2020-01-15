@@ -1,8 +1,9 @@
 Version 17 of stripe-java contains a number of changes. This guide will help you update your Stripe integration so that it keeps working as expected after you upgrade to v17.
 
 #### Table of Contents  
-- [New features](#new-features)  
+- [New features](#new-features)
    - [Automatic request retries](#automatic-request-retries)
+   - [Custom HTTP clients](#custom-http-clients)
 - [Breaking changes](#breaking-changes)  
    - [Removals](#removals)
    - [API changes](#api-changes)
