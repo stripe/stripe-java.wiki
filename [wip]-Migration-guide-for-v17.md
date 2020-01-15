@@ -29,16 +29,16 @@ In order to use a custom HTTP client, you would need to:
 - write a concrete class that extends the `com.stripe.net.HttpClient` abstract class (you can look at the source code for `com.stripe.net.HttpURLConnectionClient` for inspiration)
 - instruct the stripe-java library to use your custom client like so:
 
-```java
-import com.stripe.net.ApiResource;
-import com.stripe.net.HttpClient;
-import com.stripe.net.LiveStripeResponseGetter;
-import com.stripe.net.StripeResponseGetter;
-
-HttpClient myClient = new MyCustomClient();
-StripeResponseGetter srg = new LiveStripeResponseGetter(myClient);
-ApiResource.setStripeResponseGetter(srg);
-```
+    ```java
+    import com.stripe.net.ApiResource;
+    import com.stripe.net.HttpClient;
+    import com.stripe.net.LiveStripeResponseGetter;
+    import com.stripe.net.StripeResponseGetter;
+    
+    HttpClient myClient = new MyCustomClient();
+    StripeResponseGetter srg = new LiveStripeResponseGetter(myClient);
+    ApiResource.setStripeResponseGetter(srg);
+    ```
 
 The new design of the library also makes it much easier to use mocking libraries to mock requests without having to write a custom implementation. For instance, using [Mockito](https://site.mockito.org/), you can now do something like this:
 
