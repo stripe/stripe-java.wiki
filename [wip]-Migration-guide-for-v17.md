@@ -70,6 +70,8 @@ The following classes were removed:
 The following enum was removed:
 - `com.stripe.net.ApiResource.RequestType`
 
+Support for `count` and `totalCount` in `StripeCollection` and `StripeCollectionInterface` was removed. These attributes have been deprecated for a long time and not returned by the API in most cases.
+
 ### API changes
 
 The `StripeResponse` class was updated to be more consistent with the rest of the codebase:
@@ -89,6 +91,9 @@ The `StripeResponse` class was updated to be more consistent with the rest of th
     stripeResponse.headers().firstValue("My-Header").orElse(null)
     ```
 
+- `ApiResource.CHARSET` is now a `Charset` (was a `String`)
+
+- `MultipartProcessor`'s constructor now accepts a `Charset` as its last parameter (previously was a `String`)
 
 ### Behavior changes
 
