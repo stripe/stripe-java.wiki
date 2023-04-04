@@ -10,6 +10,7 @@ Breaking changes that arose during code generation of the library that we postpo
 - ⚠️ Removed deprecated `Amount`, `Currency`, `Description`, `Images`, `Name` properties from `SessionCreateParams.LineItem` ([#1473](https://github.com/stripe/stripe-java/pull/1473)
 - ⚠️ Remove support for `tos_shown_and_accepted` on `CheckoutSessionCreateParams.payment_method_options.paynow` ([#1473](https://github.com/stripe/stripe-java/pull/1473)
 - ⚠️ Removed deprecated `Sku` resource ([#1459](https://github.com/stripe/stripe-java/pull/1459))
+- ⚠️ Removed deprecated `EphemeralKey.associatedObjects` field. ([#1470](https://github.com/stripe/stripe-java/pull/1470))
 - ⚠️ Removed `RequestOptions.getStripeVersionOverride`, `RequestOptions.setStripeVersionOverride`,  and `RequestOptions.clearStripeVersionOverride` ([#1464](https://github.com/stripe/stripe-java/pull/1464))
 
 
