@@ -43,11 +43,11 @@ To migrate from resource-based to service-based pattern:
     ```
 
 ## Type changes
-    * ⚠️ `StripeResponseGetter.request(...)`, `streamRequest(...)` signatures changed.
-      * `BaseAddress` parameter added.
-      * `url` renamed to `path` and is a relative to the base address
-      * `apiMode` parameter added to control how request is sent and response is handled, `V1` and `OAuth` are supported values.
-      * ⚠️ `RequestOptions.getReadTimeout()`, `getConnectTimeout()`, `getMaxNetworkRetries()` now return `Integer` instead of `int`.
+* ⚠️ `StripeResponseGetter.request(...)`, `streamRequest(...)` signatures changed.
+   * `BaseAddress` parameter added.
+   * `url` renamed to `path` and is a relative to the base address
+   * `apiMode` parameter added to control how request is sent and response is handled, `V1` and `OAuth` are supported values.
+   * ⚠️ `RequestOptions.getReadTimeout()`, `getConnectTimeout()`, `getMaxNetworkRetries()` now return `Integer` instead of `int`.
 
 ## Removals, deprecations and renames
 
