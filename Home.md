@@ -1,6 +1,6 @@
 Welcome to the stripe-java wiki!
 
-Migration guides:
+### Migration guides
 * [Migration guide for v23](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v23)
 * [Migration guide for v22](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v22)
 * [Migration guide for v21](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v21)
