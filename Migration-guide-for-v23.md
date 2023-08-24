@@ -28,7 +28,7 @@ To migrate from resource-based to service-based pattern:
    // After
    client.customers().retrieve("cus_123");
     ```
-3. Convert instance resource method calls to `StripeClient` calls. Params classes will, in most cases, stay the same as you used for resource-based calls.
+3. Convert instance resource method calls to `StripeClient` calls. `XxxParams` classes will, in most cases, stay the same as you used for resource-based calls.
     ```java
    // Before
    Customer customer = Customer.retrive("cus_123");
@@ -41,6 +41,22 @@ To migrate from resource-based to service-based pattern:
    client.customers().delete(customer.id);
    PaymentMethod pm = client.customers().retrievePaymentMethod(customer.id, "pm_123");
     ```
+4. Convert `XxxCollection` method calls to to `StripeClient` calls. In these cases `XxxParams` classes will change from `XxxCollectionParams` to `XxxPrams`.
+    ```java
+   // Before
+   Account resource = Account.retrieve("acct_xxxxxxxxxxxxx");
+   CapabilityCollection capabilities = resource.capabilities();
+   CapabilityCollectionRetrieveParams params = CapabilityCollectionRetrieveParams.builder()
+           .addExpand("account")
+           .build();
+   capabilities.retrieve("cap_123", params, null);
+
+   // After
+   CapabilityRetrieveParams params = CapabilityRetrieveParams.builder()
+          .addExpand("account")
+          .build();
+   client.accounts().capabilities().retrieve("acct_xxxxxxxxxxxxx", "cap_123", params);
+   ```
 
 ## Type changes
 * ⚠️ `StripeResponseGetter.request(...)`, `streamRequest(...)` signatures changed.
