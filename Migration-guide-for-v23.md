@@ -41,7 +41,7 @@ To migrate from resource-based to service-based pattern:
    client.customers().delete(customer.id);
    PaymentMethod pm = client.customers().retrievePaymentMethod(customer.id, "pm_123");
     ```
-4. Convert `XxxCollection` method calls to to `StripeClient` calls. In these cases `XxxParams` classes will change from `XxxCollectionParams` to `XxxPrams`.
+4. Convert `XxxCollection` method calls to to `StripeClient` calls. In these cases `XxxParams` classes will change from `XxxCollectionParams` to `XxxPrams`.  Note: `StripeClient` always returns `StripeCollection<Xxx>` instead of `XxxCollection` and all methods that were available on `XxxCollection` are accessible thought `StripeClient`. 
     ```java
    // Before
    Account resource = Account.retrieve("acct_xxxxxxxxxxxxx");
@@ -56,6 +56,16 @@ To migrate from resource-based to service-based pattern:
           .addExpand("account")
           .build();
    client.accounts().capabilities().retrieve("acct_xxxxxxxxxxxxx", "cap_123", params);
+   ```
+4. Convert nested resource operations to `StripeClient` calls:
+   ```java
+   // Before
+   Customer resource = Customer.retrieve("cus_xxxxxxxxxxxxx");
+   CustomerBalanceTransactionCollection collection = resource.balanceTransactions();
+    
+   // After
+   StripeCollection<CustomerBalanceTransaction> customer = client.
+           customers().balanceTransactions().list("cus_xxxxxxxxxxxxx");
    ```
 
 ## Type changes
