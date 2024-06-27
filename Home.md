@@ -26,7 +26,7 @@ Major version | API Version | Changelog
 12 | 2019-09-09 | [Changelog for v12](https://github.com/stripe/stripe-java/blob/master/CHANGELOG.md#1200---2019-09-10)
 11 | 2019-08-14 | [Changelog for v11](https://github.com/stripe/stripe-java/blob/master/CHANGELOG.md#1100---2019-08-14)
 10 | 2019-05-16 | [Changelog for v10](https://github.com/stripe/stripe-java/blob/master/CHANGELOG.md#1000---2019-05-24)
-9 | 2019-05-16 | [Migration guide for v9](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v9)
+9 | 2019-03-14 | [Migration guide for v9](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v9)
 8 | 2019-03-14 | [Migration guide for v8](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v8)
 
 Below are the changelog/migration guides for older major versions of the stripe-java SDK where the API version used is defined by you and not the SDK
