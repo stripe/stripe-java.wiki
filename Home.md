@@ -9,6 +9,8 @@ Below is a list of major versions of the stripe-java library (going back till 20
 
 Major version | API Version | Changelog
 -----|----|-----
+28 | 2024-10-28.acacia | [Changelog for v28](https://github.com/stripe/stripe-java/blob/master/CHANGELOG.md#2800---2024-10-29)
+27 | 2024-09-30.acacia | [Changelog for v27](https://github.com/stripe/stripe-java/blob/master/CHANGELOG.md#2700---2024-10-01)
 26 | 2024-06-20 | [Changelog for v26](https://github.com/stripe/stripe-java/blob/master/CHANGELOG.md#2600---2024-06-24)
 25 | 2024-04-10 | [Changelog for v25](https://github.com/stripe/stripe-java/blob/master/CHANGELOG.md#2500---2024-04-10)
 24 | 2023-10-16 | [Changelog for v24](https://github.com/stripe/stripe-java/blob/master/CHANGELOG.md#2400---2023-10-16)
