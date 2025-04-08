@@ -10,6 +10,7 @@ Introduces `StripeClient` and the service-based pattern, a new interface for cal
 * No extra API calls. All API endpoints can be accessed with a single method call. You don't have to call `retrieve` before doing an `update`.
 * No static methods. Much easier mocking.
 
+While there are no plans yet to completely remove the previous resource-based call pattern, it will be deprecated soon and new API endpoints will be supported only in the new pattern. We strongly recommend migrating to the new service-based pattern as you begin to use new APIs. This will help you avoid mixing the two patterns in your integration, which can lead to confusion as you maintain your code.
 
 To migrate from resource-based to service-based pattern:
 1. Initialize a `StripeClient` instance.
