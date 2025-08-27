@@ -2,7 +2,7 @@ In September 2024, Stripe introduced APIs in a new v2 namespace (e.g. `/v2/core/
 
 While the APIs in the `v2` namespace were surfaced in the SDKs via a corresponding `v2` namespace in the `StripeClient` class, no changes were made at the time to existing APIs in the SDKs. We have since realized the importance of being able to clearly distinguish the two kinds of APIs due to the semantic differences between them. 
 
-In version 29.5.0 of the Stripe Java SDK, we addressed this by copying over all the non-v2 services that were available at the top level of StripeClient to a new v1 namespace under `StripeClient`.
+In version 29.5.0 of the Stripe Java SDK, we addressed this by copying over all the non-v2 services that were available at the top level of `StripeClient` to a new v1 namespace under `StripeClient`.
 
 In version 30.0.0 of the Stripe Java SDK, the top level non-namespaced services will be marked as deprecated, but will continue to be supported till a major version in late 2026.
 
