@@ -53,16 +53,14 @@ AccountCreateParams params = AccountCreateParams.builder()
 **Before:**
 
 ```java
-String pct = account.getIdentity().getIndividual().getRelationship().getPercentOwnership();
-double parsed = Double.parseDouble(pct);
+String pctString = account.getIdentity().getIndividual().getRelationship().getPercentOwnership();
+BigDecimal pct = new BigDouble(pctString);
 ```
 
 **After:**
 
 ```java
 BigDecimal pct = account.getIdentity().getIndividual().getRelationship().getPercentOwnership();
-// Already a BigDecimal — use directly for arithmetic
-BigDecimal half = pct.divide(new BigDecimal("2"));
 ```
 
 ### Affected V2 fields
