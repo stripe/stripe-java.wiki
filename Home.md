@@ -9,6 +9,7 @@ Below is a list of major versions of the stripe-java library (going back till 20
 
 Major version | API Version | Changelog
 -----|----|-----
+34 | 2026-09-30.endive | [Migration guide for v34](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v34)
 32 | 2026-03-25.dahlia | [Migration guide for v32](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v32)
 30 | 2025-09-30.clover | [Changelog for v30](https://github.com/stripe/stripe-java/blob/master/CHANGELOG.md#1900---2025-09-30)
 29 | 2025-03-31.basil | [Migration guide for v29](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v29)
@@ -40,6 +41,5 @@ Major version | Changelog
 -----|----
 7 | [Migration guide for v7](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v7)
 6 | [Migration guide for v6](https://github.com/stripe/stripe-java/wiki/Migration-guide-for-v6)
-
 
 
